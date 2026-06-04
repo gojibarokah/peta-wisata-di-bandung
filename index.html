@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Wisata Indonesiaku</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #map {
+            height: 100vh;
+            width: 100%;
+            border: 5px solid #00060c;
+            border-radius: 15px;
+        }
+        
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-size: 12px;
+            pointer-events: none;
+        }
+        
+        .custom-control {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-panel">
+        <strong>🏝️ Selamat Datang di Peta
+Wisata Nusantara</strong><br>
+        Geser dan zoom untuk menjelajahi peta
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. INISIALISASI PETA (KOORDINAT & ZOOM)
+        // ==========================================
+        var map = L.map('map').setView([-6.9146, 107.6098], 13);
+        // KOORDINAT: Gedung Sate, Bandung
+        // ZOOM: 13 (0 = dunia, 18 = sangat dekat)
+        
+        // ==========================================
+        // 2. TAMBAHKAN BASEMAP (PETA DASAR)
+        // ==========================================
+        
+        // OpenStreetMap
+        var osm = L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution:'&copy; OpenStreetMap contributors',
+            maxZoom:19
+        });
+
+        // Google Streets
+        var googleStreets = L.tileLayer(
+        'https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+        {
+            maxZoom:20,
+            subdomains:['mt0','mt1','mt2','mt3'],
+            attribution:'&copy; Google Maps'
+        });
+
+        // Google Satellite
+        var googleSatellite = L.tileLayer(
+        'https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+        {
+            maxZoom:20,
+            subdomains:['mt0','mt1','mt2','mt3'],
+            attribution:'&copy; Google Satellite'
+        });
+
+// Basemap default
+googleStreets.addTo(map);
+                
+        // ==========================================
+        // 3. TAMBAHKAN SCALE BAR (SKALA PETA)
+        // ==========================================
+        L.control.scale({
+            metric: true,
+            imperial: false,
+            position: 'bottomright'
+        }).addTo(map);
+        
+        // Group marker
+        var wisata = L.layerGroup();
+
+        // ==========================================
+        // 4. TAMBAHKAN MARKER CONTOH
+        // ==========================================
+        var wisata = L.layerGroup();
+
+        L.marker([-6.902455343317854, 107.61870411038642])
+        .bindPopup('<b>Gedung Sate</b><br>Bandung, Jawa Barat')
+        .addTo(wisata);
+
+        L.marker([-6.900257757180126,107.621504027668])
+        .bindPopup('<b>Museum Geologi Bandung</b><br>Bandung, Jawa Barat<br>Salah satu museum geologi terbaik di Asia')
+        .addTo(wisata);
+
+        L.marker([-6.900244252595138,107.61869164596634])
+        .bindPopup('<b>Lapangan Gasibu</b><br>Bandung, Jawa Barat<br>Tempat orang berolahraga')
+        .addTo(wisata);
+
+        L.marker([-6.908304531514186,107.61682840471366])
+        .bindPopup('<b>Lapangan Saparua</b><br>Bandung, Jawa Barat<br>Tempat orang lari dan berkuliner')
+        .addTo(wisata);
+
+        // tampilkan ke map
+        wisata.addTo(map);
+
+
+        
+        // ==========================================
+        // 5. TAMBAHKAN LAYER CONTROL
+        // ==========================================
+   var baseMaps = {
+    "OpenStreetMap": osm,
+    "Google Streets": googleStreets,
+    "Google Satellite": googleSatellite
+};
+
+var overlayMaps = {
+    "Marker": wisata
+};
+
+L.control.layers(baseMaps, overlayMaps).addTo(map);
+        
+        console.log('Peta berhasil dimuat!');
+    </script>
+</body>
+</html>
